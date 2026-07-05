@@ -1,0 +1,143 @@
+/* Colores base */
+:root {
+  --main-black: #1a1a1a;
+  --whatsapp-green: #25D366;
+  --light-gray: #f5f5f5;
+  --border-gray: #e0e0e0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fafafa;
+}
+
+/* Header personalizado */
+.top-banner {
+  background-color: var(--main-black);
+  color: white;
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+.navbar {
+  background-color: white;
+  border-bottom: 1px solid var(--border-gray);
+}
+
+/* Placeholder de imágenes (Cajas grises) */
+.img-placeholder {
+  background-color: #e0e0e0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 0.9rem;
+  width: 100%;
+}
+.img-placeholder-large { height: 400px; }
+.img-placeholder-cat { height: 200px; }
+.img-placeholder-prod { height: 250px; }
+
+/* Botón de WhatsApp */
+.btn-whatsapp {
+  background-color: var(--whatsapp-green);
+  color: white;
+  font-weight: 600;
+}
+.btn-whatsapp:hover {
+  background-color: #1ebd5a;
+  color: white;
+}
+
+/* Filtros en Catálogo */
+.sidebar-filter {
+  background: white;
+  padding: 15px;
+  border: 1px solid var(--border-gray);
+  border-radius: 5px;
+}
+.color-circle {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  border: 1px solid #ccc;
+}
+
+/* Tabla de tallas */
+.table-tallas th {
+  background-color: var(--main-black);
+  color: white;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--main-black);
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+/* Reglas para mantener el footer siempre abajo */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Asegura que el body ocupe toda la altura de la pantalla */
+}
+main {
+    flex: 1; /* Obliga a la sección principal a estirarse y empujar el footer al fondo */
+}
+
+/* Estilo de la burburja negra del carrito */
+.cart-icon-wrapper {
+    font-size: 1.3rem;          /* Tamaño del icono */
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #000;
+    position: relative;
+    line-height: 1;             /* Para que no se desplace el badge */
+}
+
+/* La burbuja del carrito con el número */
+.cart-badge {
+    background-color: var(--main-black);
+    color: #fff;
+    font-size: 0.65rem;
+    border-radius: 50%;
+    padding: 2px 6px;
+    position: absolute;
+    top: -8px;      /* Ajusta la posición vertical */
+    right: -10px;   /* Ajusta la posición horizontal */
+    text-decoration: none; /* Elimina cualquier subrayado residual */
+}
+
+/* Estilo para la barra de búsqueda */
+.nav-search-input {
+    background-color: #f1f3f5;     /* Fondo gris muy suave */
+    border: none;                  /* Sin bordes duros */
+    border-radius: 50px;           /* Forma de píldora redonda */
+    padding: 8px 16px;             /* Espacio interno cómodo */
+    font-size: 0.9rem;
+    color: #495057;
+    transition: all 0.3s ease;     /* Transición suave al hacer clic */
+    max-width: 220px;              /* Ancho máximo en escritorio */
+    width: 100%;
+}
+
+.nav-search-input::placeholder {
+    color: #adb5bd;
+}
+
+.nav-search-input:focus {
+    background-color: #ffffff;     /* Se vuelve blanco al hacer clic */
+    box-shadow: 0 0 0 2px rgba(0,0,0,0.08); /* Un borde sutil */
+    outline: none;
+}

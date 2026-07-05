@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<main class="container my-4">
+  <div class="text-muted small mb-2">Inicio / Mujer</div>
+  <h2 class="fw-bold mb-4">Ropa para Mujer</h2>
+
+  <div class="d-flex gap-2 mb-4 flex-wrap">
+    <button class="btn btn-dark rounded-pill px-4">Todos</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4">Polos</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4">Camisas</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4">Jeans</button>
+  </div>
+
+  <div class="row">
+    <!-- Filtros -->
+    <div class="col-lg-3 mb-4">
+      <div class="sidebar-filter">
+        <div class="mb-3"><label class="form-label fw-bold">Tipo de prenda</label><select class="form-select"><option>Todos</option></select></div>
+        <div class="mb-3"><label class="form-label fw-bold">Talla</label><select class="form-select"><option>Todos</option></select></div>
+        <div class="mb-3"><label class="form-label fw-bold">Precio</label><select class="form-select"><option>Todos</option></select></div>
+        <div class="mb-3"><label class="form-label fw-bold">Color</label><div><span class="color-circle" style="background:black"></span> <span class="color-circle" style="background:blue"></span> <span class="color-circle" style="background:red"></span></div></div>
+      </div>
+    </div>
+    
+    <!-- Productos -->
+    <div class="col-lg-9">
+      <div class="row g-4">
+        <!-- Usamos forEach para recorrer el array 'productos' que enviamos desde app.js -->
+        <% productos.forEach(producto => { %>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <!-- Cargamos la imagen o el fondo gris por defecto si no existe la imagen -->
+            <img src="<%= producto.imagen %>" class="card-img-top" alt="<%= producto.nombre %>" style="height: 250px; object-fit: cover; background-color: #e0e0e0;">
+            <div class="card-body text-center">
+              <!-- El título y el precio se inyectan dinámicamente desde el array -->
+              <h6 class="card-title"><%= producto.nombre %></h6>
+              <p class="text-muted fw-bold">S/ <%= producto.precio %></p>
+              
+              <!-- Botón para ir a la página de detalle de este producto -->
+              <a href="/producto/<%= producto.id %>" class="btn btn-outline-dark w-100 btn-sm">Ver detalles</a>
+            </div>
+          </div>
+        </div>
+        <% }) %> <!-- Fin del bucle forEach -->
+      </div>
+      <!-- Paginación -->
+      <nav class="mt-4"><ul class="pagination justify-content-center"><li class="page-item active"><a class="page-link bg-dark border-dark" href="#">1</a></li><li class="page-item"><a class="page-link text-dark" href="#">2</a></li></ul></nav>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

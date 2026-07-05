@@ -1,0 +1,46 @@
+<!-- Trae el Menú -->
+<%- include('partials/header') %>
+<main class="container my-5">
+  <!-- Banner principal con imagen destacada -->
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6">
+      <img src="/img/pexels-ivan-s-7671163.jpg" class="img-fluid rounded" alt="Oferta principal de la tienda" style="height: 400px; width: 100%; object-fit: cover; background-color: #e0e0e0;">
+    </div>
+    <div class="col-md-6 ps-md-5">
+      <h1 class="display-5 fw-bold">Bienvenida a<br>nuestra tienda</h1>
+      <p class="text-muted my-3">Descubre las últimas tendencias en moda para hombres y mujeres. Calidad y estilo en cada prenda.</p>
+      <a href="/hombre" class="btn btn-dark btn-lg px-5 py-2">Ver catálogo</a>
+    </div>
+  </div>
+
+  <!-- Navegación por categorías -->
+  <h3 class="text-center mb-4">Categorías</h3>
+  <div class="row g-4 mb-5">
+    <div class="col-md-4"><div class="img-placeholder img-placeholder-cat">Hombre</div></div>
+    <div class="col-md-4"><div class="img-placeholder img-placeholder-cat">Mujer</div></div>
+    <div class="col-md-4"><div class="img-placeholder img-placeholder-cat">Accesorios</div></div>
+  </div>
+
+  <!-- Productos destacados (últimos 4 de los catálogos de hombre y mujer) -->
+  <h3 class="text-center mb-4">Lo nuevo 🔥</h3>
+  <div class="row g-4">
+    <!-- Bucle que renderiza los primeros 4 productos -->
+    <% productos.slice(0, 4).forEach(producto => { %>
+    <div class="col-6 col-md-3">
+      <a href="/producto/<%= producto.id %>" class="text-decoration-none text-dark">
+        <div class="card h-100 border-0 shadow-sm">
+          <!-- Imagen dinámica del producto -->
+          <img src="<%= producto.imagen %>" class="card-img-top" alt="<%= producto.nombre %>" style="height: 200px; object-fit: cover; background-color: #e0e0e0;">
+          <div class="card-body text-center">
+            <!-- Título y precio dinámicos -->
+            <h6 class="card-title"><%= producto.nombre %></h6>
+            <p class="text-muted fw-bold">S/ <%= producto.precio %></p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <% }) %> <!-- Fin del bucle de productos destacados -->
+  </div>
+</main>
+<!-- Trae el footer -->
+<%- include('partials/footer') %>

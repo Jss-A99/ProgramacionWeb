@@ -1,0 +1,56 @@
+<%- include('partials/header') %>
+<main class="container my-5">
+  <h2 class="text-center fw-bold mb-2">Guía de Tallas</h2>
+  <p class="text-center text-muted mb-4">Encuentra tu talla ideal con nuestra guía de medidas</p>
+
+  <!-- Pestañas -->
+  <div class="d-flex justify-content-center mb-4" id="tallaTabs">
+    <button class="btn btn-dark px-5 py-2 active me-2" data-target="hombreTab">Hombre</button>
+    <button class="btn btn-outline-dark px-5 py-2" data-target="mujerTab">Mujer</button>
+  </div>
+
+  <div class="row">
+    <div class="col-lg-4 mb-4">
+      <div class="border p-4 rounded bg-white">
+        <h5 class="mb-3">¿Cómo medirme?</h5>
+        <div class="img-placeholder mb-3" style="height: 250px;">Ilustración cuerpo</div>
+        <ul class="small text-muted ps-3"><li>1. Pecho: mide bajo las axilas</li><li>2. Cintura: mide la parte más estrecha</li><li>3. Cadera: mide la parte más ancha</li></ul>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="bg-white border rounded p-4">
+        <div id="hombreTab" class="tab-content">
+          <h5 class="mb-3 text-center">Tabla de tallas — Hombre</h5>
+          <table class="table table-bordered table-tallas">
+            <thead><tr><th>Talla</th><th>Pecho (cm)</th><th>Cintura (cm)</th></tr></thead>
+            <tbody>
+              <tr><td>XS</td><td>86-90</td><td>70-74</td></tr>
+              <tr><td>S</td><td>90-94</td><td>74-78</td></tr>
+              <tr><td>M</td><td>94-98</td><td>78-82</td></tr>
+              <tr><td>L</td><td>98-102</td><td>82-86</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="mujerTab" class="tab-content d-none">
+          <h5 class="mb-3 text-center">Tabla de tallas — Mujer</h5>
+          <table class="table table-bordered table-tallas">
+            <thead><tr><th>Talla</th><th>Pecho (cm)</th><th>Cintura (cm)</th></tr></thead>
+            <tbody>
+              <tr><td>XS</td><td>82-86</td><td>62-66</td></tr>
+              <tr><td>S</td><td>86-90</td><td>66-70</td></tr>
+              <tr><td>M</td><td>90-94</td><td>70-74</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="small text-muted mt-3 text-center">* Las medidas pueden variar ± 2 cm según el modelo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Política de cambios y ayuda -->
+  <div class="row mt-4">
+    <div class="col-md-6"><div class="border rounded p-4 text-center"><h6>¿No sabes tu talla?</h6><button class="btn btn-whatsapp mt-2">Consultar por WhatsApp</button></div></div>
+    <div class="col-md-6"><div class="border rounded p-4 text-center"><h6>Política de cambios</h6><button class="btn btn-outline-dark mt-2">Ver política completa</button></div></div>
+  </div>
+</main>
+<%- include('partials/footer') %>

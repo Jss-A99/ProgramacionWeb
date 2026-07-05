@@ -1,0 +1,134 @@
+<!-- Trae el Menú y los estilos -->
+<%- include('partials/header') %>
+<main class="container my-5">
+
+    <!-- Título y contador de productos -->
+    <div class="text-muted small mb-2">Inicio / Carrito</div>
+    <h2 class="fw-bold mb-2">Tu carrito de compras</h2>
+    <p class="text-muted mb-4" id="cart-count-text">0 productos seleccionados</p>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Contenedor vacío. Aquí se cargarán los productos seleccionador -->
+            <div id="cart-items-container">
+            <p class="text-muted text-center py-5 bg-white rounded border">Tu carrito está vacío.</p>
+            </div>
+        
+            <div class="mt-4 bg-light rounded p-3 d-flex">
+            <input class="form-control me-2" placeholder="INGRESA TU CÓDIGO" style="max-width: 250px;">
+            <button class="btn btn-dark">Aplicar</button>
+            </div>
+            <a href="/" class="btn btn-link text-dark mt-3 text-decoration-none">← Continuar comprando</a>
+            </div>
+
+            <div class="col-lg-4">
+                <!-- Resumen del pediddo (Subtotal, Envío, Total) -->
+                <div class="bg-white border rounded p-4">
+                <h5 class="border-bottom pb-2 mb-3">Resumen del pedido</h5>
+                <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span id="subtotal-cart">S/ 0</span></div>
+                <div class="d-flex justify-content-between mb-2"><span>Envío</span><span id="envio-cart">S/ 0</span></div>
+                <div class="d-flex justify-content-between fw-bold border-top pt-3 mt-2"><span>Total a pagar</span><span id="total-cart">S/ 0</span></div>
+        
+                <button class="btn btn-whatsapp w-100 mt-3 py-2" onclick="enviarPedidoWhatsApp()">Coordinar pedido por WhatsApp</button>
+                <button class="btn btn-outline-dark w-100 mt-2 py-2">Seguir comprando</button>
+                <small class="d-block text-center mt-2 text-muted">🔒 Compra 100% segura</small>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+// Obtiene el carrito del navegador (llama a la función de cart.js)
+function renderizarCarrito() {
+    const contenedor = document.getElementById('cart-items-container');
+    const carrito = obtenerCarrito();
+    const contadorTexto = document.getElementById('cart-count-text');
+    
+    // Si está vacío, muestra el mensahe y pone todo a 0
+    if (carrito.length === 0) {
+            contenedor.innerHTML = `<p class="text-muted text-center py-5 bg-white rounded border">Tu carrito está vacío.</p>`;
+            document.getElementById('subtotal-cart').textContent = 'S/ 0';
+            document.getElementById('envio-cart').textContent = 'S/ 0';
+            document.getElementById('total-cart').textContent = 'S/ 0';
+            contadorTexto.textContent = '0 productos seleccionados';
+            actualizarContadorGlobal(); // Asegura que la burbuja esté en 0
+            return;
+    }
+
+    let totalItems = 0;
+    let subtotal = 0;
+    let html = '';
+
+    // Recorre los productos y crea el HTML de cada tarjeta
+    carrito.forEach((item, index) => {
+        totalItems += item.cantidad;
+        subtotal += item.precio * item.cantidad;
+
+        html += `
+            <div class="bg-white rounded border p-3 mb-3 d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="me-3 bg-light rounded" style="width:80px; height:80px; display:flex; align-items:center; justify-content:center; font-size: 0.7rem; color:#888;">Img</div>
+                    <div>
+                        <h6 class="mb-1">${item.nombre}</h6>
+                        <small class="text-muted">Talla: <strong>${item.talla}</strong> · Color: <strong>${item.color}</strong></small>
+                        <div class="mt-1 fw-bold" style="font-size: 0.9rem;">Cantidad: ${item.cantidad}</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="fw-bold me-3">S/ ${item.precio * item.cantidad}</div>
+                    <button class="btn btn-sm btn-outline-danger" onclick="eliminarDelCarrito(${item.id})">✕</button>
+                </div>
+            </div>
+        `;
+        });
+
+        // Pega todo el HTML generado en el contenedor vacío
+        contenedor.innerHTML = html;
+        contadorTexto.textContent = `${totalItems} productos seleccionados`;
+
+        // Calcula el costo de envío y el total
+        const envio = subtotal >= 150 ? 0 : 10; 
+        const total = subtotal + envio;
+
+        // Actualiza el resumen del pedido
+        document.getElementById('subtotal-cart').textContent = `S/ ${subtotal}`;
+        document.getElementById('envio-cart').textContent = envio === 0 ? 'Gratis ✓' : `S/ ${envio}`;
+        document.getElementById('total-cart').textContent = `S/ ${total}`;
+
+        // Sincroza la burbuja del header
+        actualizarContadorGlobal();
+    }
+
+function enviarPedidoWhatsApp() {
+    const carrito = obtenerCarrito();
+    if (carrito.length === 0) {
+    alert("No hay productos en el carrito.");
+        return;
+    }
+    const numeroWhatsApp = "51989263687"; 
+    let mensaje = "¡Hola! Quiero realizar este pedido:\n\n";
+    let subtotal = 0;
+        
+    carrito.forEach((item, index) => {
+        const totalItem = item.precio * item.cantidad;
+        mensaje += `${index + 1}. ${item.nombre} (Talla: ${item.talla}, Color: ${item.color}) x ${item.cantidad} und. - S/ ${totalItem}\n`;
+        subtotal += totalItem;
+    });
+        
+    const envio = subtotal >= 150 ? 0 : 10;
+    const total = subtotal + envio;
+
+    mensaje += `\nSubtotal: S/ ${subtotal}`;
+    mensaje += `\nEnvío: ${envio === 0 ? 'Gratis' : 'S/ '+envio}`;
+    mensaje += `\nTotal a pagar: S/ ${total}`;
+    mensaje += `\n\nPor favor, confírmame la dirección de envío.`;
+        
+    const mensajeCodificado = encodeURIComponent(mensaje);
+    window.open(`https://wa.me/${numeroWhatsApp}?text=${mensajeCodificado}`, '_blank');
+}
+
+    document.addEventListener('DOMContentLoaded', renderizarCarrito);
+</script>
+
+<!-- Trae el footer -->
+<%- include('partials/footer') %>
