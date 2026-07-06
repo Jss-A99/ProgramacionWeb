@@ -4,22 +4,80 @@
   <div class="text-muted small mb-2">Inicio / Hombre</div>
   <h2 class="fw-bold mb-4">Ropa para Hombre</h2>
 
-  <!-- Filtros por categoría -->
-  <div class="d-flex gap-2 mb-4 flex-wrap">
-    <button class="btn btn-dark rounded-pill px-4">Todos</button>
-    <button class="btn btn-outline-secondary rounded-pill px-4">Polos</button>
-    <button class="btn btn-outline-secondary rounded-pill px-4">Camisas</button>
-    <button class="btn btn-outline-secondary rounded-pill px-4">Jeans</button>
+  <!-- Filtros por subcategoría -->
+  <div class="d-flex gap-2 mb-4 flex-wrap" id="contenedor-filtros">
+    <button class="btn btn-dark rounded-pill px-4 btn-filtro" data-filtro="todos">Todos</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4 btn-filtro" data-filtro="polo">Polos</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4 btn-filtro" data-filtro="camisa">Camisas</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4 btn-filtro" data-filtro="jean">Jeans</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4 btn-filtro" data-filtro="casaca">Casacas</button>
+    <button class="btn btn-outline-secondary rounded-pill px-4 btn-filtro" data-filtro="polera">Poleras</button>
   </div>
 
   <div class="row">
     <!-- Barra lateral de filtros -->
     <div class="col-lg-3 mb-4">
-      <div class="sidebar-filter">
-        <div class="mb-3"><label class="form-label fw-bold">Tipo de prenda</label><select class="form-select"><option>Todos</option></select></div>
-        <div class="mb-3"><label class="form-label fw-bold">Talla</label><select class="form-select"><option>Todos</option></select></div>
-        <div class="mb-3"><label class="form-label fw-bold">Precio</label><select class="form-select"><option>Todos</option></select></div>
-        <div class="mb-3"><label class="form-label fw-bold">Color</label><div><span class="color-circle" style="background:black"></span> <span class="color-circle" style="background:blue"></span> <span class="color-circle" style="background:red"></span></div></div>
+      <div class="sidebar-filter p-3 border rounded bg-white shadow-sm">
+        
+        <div class="mb-3">
+          <label class="form-label fw-bold small text-uppercase text-muted">Tipo de prenda</label>
+          <select class="form-select" id="sidebar-subcategoria">
+            <option value="todos">Todos</option>
+            <option value="polo">Polos</option>
+            <option value="camisa">Camisas</option>
+            <option value="jean">Jeans</option>
+            <option value="casaca">Casacas</option>
+            <option value="polera">Poleras</option>
+          </select>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fw-bold small text-uppercase text-muted">Talla</label>
+          <select class="form-select" id="sidebar-talla">
+            <option value="todos">Todas las tallas</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="28">28</option>
+            <option value="30">30</option>
+            <option value="32">32</option>
+            <option value="34">34</option>
+            <option value="36">36</option>
+          </select>
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fw-bold small text-uppercase text-muted">Precio</label>
+          <select class="form-select" id="sidebar-precio">
+            <option value="todos">Todos los precios</option>
+            <option value="0-50">Hasta S/ 50</option>
+            <option value="50-100">S/ 50 a S/ 100</option>
+            <option value="100-200">Más de S/ 100</option>
+          </select>
+        </div>
+        
+        <div class="mb-2">
+          <label class="form-label fw-bold small text-uppercase text-muted">Color</label>
+          <div class="d-flex gap-2 flex-wrap" id="contenedor-colores">
+            <span class="color-filtro-circulo" data-color-grupo="Negro" title="Negro" style="background: black;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Blanco" title="Blanco" style="background: white; border: 1px solid #ccc;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Gris" title="Gris" style="background: #808080;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Azul" title="Azul" style="background: #0044cc;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Celeste" title="Celeste" style="background: #87ceeb;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Verde" title="Verde" style="background: #2e7d32;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Marrón" title="Marrón" style="background: #8b5a2b;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Beige" title="Beige" style="background: #ede8d0; border: 1px solid #ccc;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Amarillo" title="Amarillo" style="background: #fbc02d;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Rojo" title="Rojo" style="background: #d32f2f;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Ciruela" title="Ciruela" style="background: #4e062f;"></span>
+            <span class="color-filtro-circulo" data-color-grupo="Rosado" title="Rosado" style="background: pink;"></span>
+          </div>
+        </div>
+
+        <button class="btn btn-limpiar-custom btn-sm w-100 mt-3" id="btn-limpiar-filtros">Limpiar filtros</button>
+
       </div>
     </div>
     
@@ -28,10 +86,14 @@
       <div class="row g-4">
         <!-- Bucle para renderizar cada producto del array -->
         <% productos.forEach(producto => { %>
-        <div class="col-md-4">
+        <div class="col-md-4 producto-tarjeta" 
+             data-subcategoria="<%= producto.subcategoria %>"
+             data-tallas="<%= producto.tallas ? producto.tallas.join(',') : '' %>"
+             data-precio="<%= producto.precio %>"
+             data-colores="<%= producto.colores ? producto.colores.join(',') : '' %>">
           <div class="card h-100 border-0 shadow-sm">
             <!-- Imagen del producto -->
-            <img src="<%= producto.imagen %>" class="card-img-top" alt="<%= producto.nombre %>" style="height: 250px; object-fit: cover; background-color: #e0e0e0;">
+            <img src="<%= producto.imagen %>" class="card-img-top" alt="<%= producto.nombre %>" style="height: 350px; object-fit: cover; background-color: #e0e0e0;">
             <div class="card-body text-center">
               <!-- Título y precio del producto -->
               <h6 class="card-title"><%= producto.nombre %></h6>
@@ -45,9 +107,231 @@
         <% }) %> <!-- Fin del bucle -->
       </div>
       <!-- Paginación -->
-      <nav class="mt-4"><ul class="pagination justify-content-center"><li class="page-item active"><a class="page-link bg-dark border-dark" href="#">1</a></li><li class="page-item"><a class="page-link text-dark" href="#">2</a></li></ul></nav>
+      <nav class="mt-4"><ul class="pagination justify-content-center" id="contenedor-paginacion"></ul></nav>
     </div>
   </div>
 </main>
+
+<!-- Script para filtros por subcategoría y barra lateral de filtros -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Diccionario de agrupación de tonalidades
+    const gruposColores = {
+        'Negro': ['Negro'],
+        'Blanco': ['Blanco', 'Verde/Blanco', 'Marrón/Blanco'],
+        'Gris': ['Gris', 'Gris oscuro', 'Gris jaspeado'],
+        'Azul': ['Azul', 'Azul oscuro', 'Azul acero', 'Azul marino', 'Azul claro'],
+        'Celeste': ['Celeste'],
+        'Verde': ['Verde', 'Verde salvia', 'Verde menta', 'Verde caqui oscuro', 'Verde/Blanco', 'Verde caqui'],
+        'Marrón': ['Marrón', 'Marrón/Blanco', 'Beige/Marrón'],
+        'Beige': ['Beige', 'Beige/Marrón'],
+        'Amarillo': ['Amarillo'],
+        'Rojo': ['Rojo'],
+        'Ciruela': ['Ciruela'],
+        'Rosado': ['Rosado'] 
+    };
+
+    // Captura de elementos
+    const botonesFiltroTop = document.querySelectorAll('.btn-filtro');
+    const selectSubcategoria = document.getElementById('sidebar-subcategoria');
+    const selectTalla = document.getElementById('sidebar-talla');
+    const selectPrecio = document.getElementById('sidebar-precio');
+    const codigosColorCirculo = document.querySelectorAll('.color-filtro-circulo');
+    const btnLimpiar = document.getElementById('btn-limpiar-filtros');
+    const tarjetasProductos = document.querySelectorAll('.producto-tarjeta');
+    const contenedorPaginacion = document.getElementById('contenedor-paginacion');
+
+    let subcategoriaActiva = 'todos';
+    let colorActivo = 'todos'; // Almacena el grupo de color seleccionado
+    let paginaActual = 1;
+    const productosPorPagina = 6; // Número de productos que se mostrará por página
+
+    // Función central de filtrado y paginación
+    function aplicarFiltros() {
+        const tallaSel = selectTalla.value;
+        const precioSel = selectPrecio.value;
+        let productosFiltrados = []; // Aquí guardaremos los que sí pasen todas las pruebas
+
+        // 1ra fase: Evaluar cada producto
+        tarjetasProductos.forEach(tarjeta => {
+            const subcat = tarjeta.getAttribute('data-subcategoria');
+            const tallas = tarjeta.getAttribute('data-tallas').split(',');
+            const precio = parseFloat(tarjeta.getAttribute('data-precio'));
+            const coloresProducto = tarjeta.getAttribute('data-colores').split(',');
+
+            const cumpleSubcat = (subcategoriaActiva === 'todos' || subcat === subcategoriaActiva);
+            const cumpleTalla = (tallaSel === 'todos' || tallas.includes(tallaSel));
+
+            let cumpleColor = false;
+            if (colorActivo === 'todos') {
+                cumpleColor = true;
+            } else {
+                const variantesPermitidas = gruposColores[colorActivo] || [colorActivo];
+                cumpleColor = coloresProducto.some(color => variantesPermitidas.includes(color));
+            }
+
+            let cumplePrecio = false;
+            if (precioSel === 'todos') {
+                cumplePrecio = true;
+            } else if (precioSel === '0-50') {
+                cumplePrecio = (precio <= 50);
+            } else if (precioSel === '50-100') {
+                cumplePrecio = (precio > 50 && precio <= 100);
+            } else if (precioSel === '100-200') {
+                cumplePrecio = (precio > 100);
+            }
+
+            // Separa los productos aprobados y oculta el resto temporalmente
+            if (cumpleSubcat && cumpleTalla && cumpleColor && cumplePrecio) {
+                productosFiltrados.push(tarjeta);
+            } else {
+                tarjeta.classList.add('d-none');
+            }
+        });
+
+        // 2da fase: Calcular páginas y renderizar
+        const totalPaginas = Math.ceil(productosFiltrados.length / productosPorPagina);
+
+        // Si se filtra y la página actual queda vacía, debe volver a la 1
+        if (paginaActual > totalPaginas && totalPaginas > 0) {
+            paginaActual = 1;
+        } else if (totalPaginas === 0) {
+            paginaActual = 1;
+        }
+
+        const indiceInicio = (paginaActual - 1) * productosPorPagina;
+        const indiceFin = indiceInicio + productosPorPagina;
+
+        // Muestra solo los productos que corresponden a la página actual
+        productosFiltrados.forEach((tarjeta, index) => {
+            if (index >= indiceInicio && index < indiceFin) {
+                tarjeta.classList.remove('d-none');
+            } else {
+                tarjeta.classList.add('d-none');
+            }
+        });
+
+        // 3ra fase: Actualizar los números de abajo
+        dibujarBotonesPaginacion(totalPaginas);
+    }
+
+    // Función para crear los botones de página
+    function dibujarBotonesPaginacion(totalPaginas) {
+        if (!contenedorPaginacion) return;
+        contenedorPaginacion.innerHTML = ''; // Limpia botones anteriores
+
+        // Si no hay productos o solo hay 1 página, no dibuja botones
+        if (totalPaginas <= 1) return;
+
+        for (let i = 1; i <= totalPaginas; i++) {
+            const li = document.createElement('li');
+            li.className = `page-item ${i === paginaActual ? 'active' : ''}`;
+            
+            const a = document.createElement('a');
+            a.className = `page-link ${i === paginaActual ? 'bg-dark border-dark text-white' : 'text-dark'}`;
+            a.href = '#';
+            a.textContent = i;
+            
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                paginaActual = i; // Cambiamos de página
+                aplicarFiltros(); // Reevaluamos los productos
+                window.scrollTo({ top: 0, behavior: 'smooth' }); // Subimos la pantalla
+            });
+
+            li.appendChild(a);
+            contenedorPaginacion.appendChild(li);
+        }
+    }
+    
+    // Lógica de interacción para los círculos de color
+    codigosColorCirculo.forEach(circulo => {
+        circulo.addEventListener('click', function() {
+            const grupoSeleccionado = this.getAttribute('data-color-grupo');
+
+            if (colorActivo === grupoSeleccionado) {
+                colorActivo = 'todos';
+                this.classList.remove('color-filtro-activo');
+            } else {
+                codigosColorCirculo.forEach(c => c.classList.remove('color-filtro-activo'));
+                colorActivo = grupoSeleccionado;
+                this.classList.add('color-filtro-activo');
+            }
+            paginaActual = 1; // Volver a la pág 1 al filtrar
+            aplicarFiltros();
+        });
+    });
+
+    // Eventos de escucha para los botones superiores de categorías
+    botonesFiltroTop.forEach(boton => {
+        boton.addEventListener('click', function() {
+            botonesFiltroTop.forEach(btn => {
+                btn.classList.remove('btn-dark');
+                btn.classList.add('btn-outline-secondary');
+            });
+            this.classList.remove('btn-outline-secondary');
+            this.classList.add('btn-dark');
+
+            subcategoriaActiva = this.getAttribute('data-filtro');
+            if (selectSubcategoria) selectSubcategoria.value = subcategoriaActiva;
+            
+            paginaActual = 1; // Volver a la pág 1 al filtrar
+            aplicarFiltros();
+        });
+    });
+
+    // Evento de escucha para el cambio en el selector Tipo de Prenda lateral
+    if (selectSubcategoria) {
+        selectSubcategoria.addEventListener('change', function() {
+            subcategoriaActiva = this.value;
+            botonesFiltroTop.forEach(btn => {
+                if (btn.getAttribute('data-filtro') === subcategoriaActiva) {
+                    btn.classList.remove('btn-outline-secondary');
+                    btn.classList.add('btn-dark');
+                } else {
+                    btn.classList.remove('btn-dark');
+                    btn.classList.add('btn-outline-secondary');
+                }
+            });
+            paginaActual = 1; // Volver a la pág 1 al filtrar
+            aplicarFiltros();
+        });
+    }
+
+    // Escuchas reactivas para los selectores restantes
+    if (selectTalla) selectTalla.addEventListener('change', () => { paginaActual = 1; aplicarFiltros(); });
+    if (selectPrecio) selectPrecio.addEventListener('change', () => { paginaActual = 1; aplicarFiltros(); });
+
+    // Lógica para el botón de limpiar filtros
+    if (btnLimpiar) {
+        btnLimpiar.addEventListener('click', function() {
+            subcategoriaActiva = 'todos';
+            colorActivo = 'todos';
+            paginaActual = 1; // Regresa a la página 1
+
+            if (selectSubcategoria) selectSubcategoria.value = 'todos';
+            if (selectTalla) selectTalla.value = 'todos';
+            if (selectPrecio) selectPrecio.value = 'todos';
+
+            codigosColorCirculo.forEach(c => c.classList.remove('color-filtro-activo'));
+
+            botonesFiltroTop.forEach(btn => {
+                if (btn.getAttribute('data-filtro') === 'todos') {
+                    btn.classList.remove('btn-outline-secondary');
+                    btn.classList.add('btn-dark');
+                } else {
+                    btn.classList.remove('btn-dark');
+                    btn.classList.add('btn-outline-secondary');
+                }
+            });
+
+            aplicarFiltros();
+        });
+    }
+
+    aplicarFiltros();
+});
+</script>
+
 <!-- Trae el footer -->
 <%- include('partials/footer') %>

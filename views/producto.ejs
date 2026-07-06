@@ -5,7 +5,7 @@
   <div class="row">
     <!-- Columna izquierda: Imagen del producto -->
     <div class="col-md-6">
-      <img src="<%= producto.imagen %>" class="img-fluid rounded shadow-sm" alt="<%= producto.nombre %>" style="width: 100%; height: 500px; object-fit: cover; background-color: #e0e0e0;">
+      <img id="imagenPrincipal" src="<%= producto.imagen %>" class="img-fluid rounded shadow-sm" alt="<%= producto.nombre %>" style="width: 100%; height: 750px; object-fit: cover; background-color: #e0e0e0;">
     </div>
 
     <!-- Columna derecha: Información y selectores -->
@@ -63,6 +63,19 @@
   // Ejecuta el script una vez que el DOM esté completamente cargado
   document.addEventListener('DOMContentLoaded', function() {
     const toastElement = document.getElementById('cartToast');
+
+    const mapaImagenes = JSON.parse('<%- producto.imagenesPorColor ? JSON.stringify(producto.imagenesPorColor) : "{}" %>');
+    const selectorColor = document.getElementById('pdp-color');
+    const imagenPrincipal = document.getElementById('imagenPrincipal');
+
+    if (selectorColor && imagenPrincipal && Object.keys(mapaImagenes).length > 0) {
+      selectorColor.addEventListener('change', function() {
+        const colorSeleccionado = this.value;
+        if (mapaImagenes[colorSeleccionado]) {
+        imagenPrincipal.src = mapaImagenes[colorSeleccionado];
+        }
+      });
+    }
     
     // Verifica que Bootstrap esté disponible y exista el elemento del Toast
     if (typeof bootstrap !== 'undefined' && toastElement) {
@@ -74,7 +87,7 @@
         const nombre = this.getAttribute('data-nombre');
         const precio = parseFloat(this.getAttribute('data-precio'));
         const talla = document.getElementById('pdp-size').value;
-        const color = document.getElementById('pdp-color').value;
+        const color = selectorColor.value;
         const cantidad = parseInt(document.getElementById('pdp-quantity').value);
 
         // Llama a la función centralizada del carrito almacenada en cart.js

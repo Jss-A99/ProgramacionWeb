@@ -141,3 +141,32 @@ main {
     box-shadow: 0 0 0 2px rgba(0,0,0,0.08); /* Un borde sutil */
     outline: none;
 }
+
+/* Estilo base para los círculos de color en la barra lateral de filtros */
+.color-filtro-circulo {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Estilo que se aplicará solo cuando el usuario haga clic en un círculo de color */
+.color-filtro-activo {
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+/* Botón Limpiar Filtros Personalizado */
+.btn-limpiar-custom {
+    color: #272727; 
+    border-color: #272727; 
+    background-color: transparent;
+}
+
+.btn-limpiar-custom:hover {
+    color: #ffffff; /* Texto blanco */
+    background-color: #dc3545; 
+    border-color: #dc3545; 
+}
